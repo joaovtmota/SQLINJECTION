@@ -1,0 +1,31 @@
+body { background-color: #121212; color: #e0e0e0; font-family: 'Segoe UI', sans-serif; }
+.nav-pills .nav-link.active { background-color: #dc3545; }
+.nav-pills .nav-link { color: #fff; }
+
+/* Estilos do Lab */
+.console-box { 
+    background-color: #000; 
+    color: #00ff00; 
+    font-family: 'Courier New', monospace; 
+    padding: 15px; 
+    border-radius: 6px; 
+    min-height: 120px;
+    font-size: 0.9rem;
+    border: 1px solid #333;
+}
+.console-error { color: #ff3333; }
+.highlight { color: #ffff00; font-weight: bold; }
+
+/* Estilos do Login Real */
+.login-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 30px;
+    background: #1e1e1e;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(220, 53, 69, 0.2);
+    border-top: 5px solid #dc3545;
+}
+
+.hidden { display: none !important; }
+.password-reveal { background-color: #4a1414; color: #ff9999; font-weight: bold; }

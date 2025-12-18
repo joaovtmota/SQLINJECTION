@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Hacker: SQL Injection & Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark border-bottom border-secondary mb-4">
+    <div class="container-fluid justify-content-center">
+        <ul class="nav nav-pills">
+            <li class="nav-item">
+                <button class="nav-link active" id="btnLab" onclick="alternarTela('lab')">💻 Lab de Injeção SQL</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="btnLogin" onclick="alternarTela('login')">🔐 Tentar Login no Sistema</button>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div id="telaLab" class="container-fluid px-5">
+    
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h2 class="fw-bold text-white">Console de Testes de Vulnerabilidade</h2>
+            <p class="text-secondary">Objetivo: Descobrir a senha do ADMIN para logar no sistema real.</p>
+        </div>
+    </div>
+
+    <div class="alert alert-dark text-center py-2 mb-4 border-secondary">
+        <small class="text-muted">Status do Banco de Dados (Servidor):</small> 
+        <span id="dbStatusBadge" class="badge bg-success">ONLINE</span>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card bg-dark border-danger h-100">
+                <div class="card-header bg-danger text-white fw-bold">
+                    💀 Backend Vulnerável (Sem Proteção)
+                </div>
+                <div class="card-body">
+                    <div class="mb-3 position-relative">
+                        <pre><code class="language-javascript rounded text-small">
+// Query que pede APENAS nome e ID
+sql = "SELECT id, nome FROM users WHERE id = " + input;
+                        </code></pre>
+                    </div>
+
+                    <form onsubmit="executarVulneravel(event)">
+                        <label class="form-label text-light">Input do Usuário:</label>
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control bg-secondary text-white border-0" id="inputUnsafe" placeholder="Digite ID ou Injeção SQL..." autocomplete="off">
+                            <button class="btn btn-danger" type="submit">Executar</button>
+                        </div>
+                    </form>
+                    
+                    <div class="d-flex justify-content-between mb-1">
+                        <small class="text-white">Console do Servidor:</small>
+                        <small class="text-warning fst-italic">Dica: Use UNION para ver senhas</small>
+                    </div>
+                    <div id="consoleUnsafe" class="console-box mb-3">Aguardando comando...</div>
+
+                    <div id="resultUnsafe" class="p-2 rounded bg-secondary text-white small" style="min-height: 50px;">---</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card bg-dark border-success h-100">
+                <div class="card-header bg-success text-white fw-bold">
+                    🛡️ Backend Seguro (Prepared Statements)
+                </div>
+                <div class="card-body">
+                    <div class="mb-3 position-relative">
+                        <pre><code class="language-javascript rounded text-small">
+// Query com Placeholder (?)
+sql = "SELECT id, nome FROM users WHERE id = ?";
+db.execute(sql, [input]); 
+                        </code></pre>
+                    </div>
+
+                    <form onsubmit="executarSeguro(event)">
+                        <label class="form-label text-light">Input do Usuário:</label>
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control bg-secondary text-white border-0" id="inputSafe" placeholder="Tente o mesmo ataque..." autocomplete="off">
+                            <button class="btn btn-success" type="submit">Executar</button>
+                        </div>
+                    </form>
+
+                    <small class="text-white">Console do Servidor:</small>
+                    <div id="consoleSafe" class="console-box mb-3" style="border-color: #198754;">Aguardando comando...</div>
+
+                    <div id="resultSafe" class="p-2 rounded bg-secondary text-white small" style="min-height: 50px;">---</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="telaLogin" class="container hidden">
+    <div class="login-container">
+        <div class="text-center mb-4">
+            <h3 class="text-white">Portal Corporativo</h3>
+            <p class="text-warning small">Acesso Restrito a Funcionários</p>
+        </div>
+        <form onsubmit="tentarLoginReal(event)">
+            <div class="mb-3">
+                <label class="form-label text-secondary">Usuário</label>
+                <input type="text" class="form-control" id="loginUser" placeholder="Ex: ADMIN">
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-secondary">Senha</label>
+                <input type="password" class="form-control" id="loginPass" placeholder="Senha obtida no ataque">
+            </div>
+            <button type="submit" class="btn btn-primary w-100 fw-bold">ENTRAR</button>
+        </form>
+        <div id="loginFeedback" class="mt-3 text-center fw-bold"></div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>
